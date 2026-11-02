@@ -12,7 +12,7 @@ let cqtAwaitedSamples	= cqt.requiredSamples
 const FRAME_INTERVAL = 1000/144
 let lastTimeProcessed = 0
 
-function processChunk(chunk) {
+export function processChunk(chunk) {
 	/** Bytes per chunk frame. for 16bit interleaved stream its 16bit left+ 16bit right for total of 4 bytes*/
 	const BPF   = 4
 	const BYTES = chunk.length-(chunk.length%BPF)

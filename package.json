@@ -20,7 +20,7 @@
     "@twurple/api": "^8.2.0",
     "@twurple/auth": "^8.2.0",
     "@twurple/eventsub-ws": "^8.2.0",
-    "loopback-capture": "^3.0.2",
+    "loopback-capture": "^4.0.0",
     "ws": "^8.22.0",
     "youtubei.js": "^18.1.0"
   },
