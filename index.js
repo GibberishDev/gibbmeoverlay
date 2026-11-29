@@ -1,15 +1,18 @@
 import { app } from 'electron'
-import loopback from "loopback-capture"
-import {getPIDInfo} from "./src/electron/user_audio_manager.js"
+import * as UserOS from './src/electron/user_os.js'
+import { GibbLogger } from './src/electron/logger.js'
+import * as Registry from './src/electron/registry.js'
+import { listenToAudioInput } from './src/electron/user_audio_manager.js'
 
-const capture = new loopback.LoopbackCapture()
+const LOGGER = new GibbLogger('Main')
+
 app.on('ready',async ()=>{
-	let pid = 0;
-	(await getPIDInfo()).forEach(el => {
-		if (el["binary"] == "yandexmusic") {
-			pid = el["pid"]
-		}
-	});
-	console.log(pid)
-	capture.start(pid, (chunk)=>{console.log(chunk)})
+	//TODO: open loading app card
+	LOGGER.log(`GibbMeOverlay App init started`,"ready")
+	LOGGER.log(`Version: ${app.getVersion()}`,"ready")
+	LOGGER.log(`     OS: ${UserOS.getOSName()}`,"ready")
+	LOGGER.log(`Running registers...`,"ready")
+	await Registry.init()
+	LOGGER.log(`Starting websocket server...`,"ready")
+	LOGGER.log(`Checking authenticated integrations...`,"ready")
 })

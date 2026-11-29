@@ -1,8 +1,6 @@
 import { Icon, registeredIcons } from "../electron/icon_manager.js"
 import { GibbLogger } from "../electron/logger.js"
 
-const LOGGER = new GibbLogger("BootStrap")
-
 const twitchIconTemplate = `<svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 32 32" class="icon twitch-icon">
 	<g transform="matrix(3.8 0 0 3.8 6.9e-5 -7.5e-5)" fill-rule="evenodd">
 		<path d="m2.6 0.53v4.8h1.1v1.1l1.1-1.1h1.3l1.3-1.3v-3.4zm-2.1 1.1v5.3h2.1v1.6l1.6-1.6h1.3l2.4-2.4v-4.5h-5.8"/>
@@ -43,7 +41,7 @@ const settingsIconTemplate=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0
 	<path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6"></path>
 </svg>`
 
-export function register() {
+export async function register() {
 	new Icon("icon.service.twitch", twitchIconTemplate)
 	new Icon("icon.service.youtube", youtubeIconTemplate)
 	new Icon("icon.app.icon-color", appIconColorTemplate)
@@ -51,6 +49,5 @@ export function register() {
 	new Icon("icon.app.icon-bg", appIconBGTemplate)
 	new Icon("icon.app.icon-silhouette", appIconSilhouetteTemplate)
 	new Icon("icon.app.settings", settingsIconTemplate)
-	
-	LOGGER.log(`Registered ${Object.keys(registeredIcons).length} custom icons`,"Icons")
+	return Object.keys(registeredIcons).length
 }

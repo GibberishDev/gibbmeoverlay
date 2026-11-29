@@ -20,17 +20,17 @@ export class GibbLogger {
 	log(message,marker="") {
 		if (message == "") return;
 		this.loggerHistory.push(new Message(message, marker, getTimeString()))
-		console.log(`[\x1b[32m${getTimeString()}\x1b[0m] [\x1b[1mLOG  \x1b[0m] [\x1b[1m${this.namespace}\x1b[0m${marker!=""?"/"+marker:""}] ${message}`)
+		console.log(`[\x1b[32m${getTimeString()}\x1b[0m] [\x1b[1mLOG\x1b[0m] [\x1b[1m${this.namespace}\x1b[0m${marker!=""?"/"+marker:""}] ${message}`)
 	}
 	error(message, marker="") {
 		if (message == "") return;
 		this.loggerHistory.push(new Message(message, marker, getTimeString(), "error"))
-		console.log(`[\x1b[32m${getTimeString()}\x1b[0m] [\x1b[1;31mERROR\x1b[0m] [\x1b[1m${this.namespace}\x1b[0m${marker!=""?"/"+marker:""}] \x1b[31m${message}\x1b[0m`)
+		console.log(`[\x1b[32m${getTimeString()}\x1b[0m] [\x1b[1;31mERR\x1b[0m] [\x1b[1m${this.namespace}\x1b[0m${marker!=""?"/"+marker:""}] \x1b[31m${message}\x1b[0m`)
 	}
 	warn(message, marker="") {
 		if (message == "") return;
 		this.loggerHistory.push(new Message(message, marker, getTimeString(), "warn"))
-		console.log(`[\x1b[32m${getTimeString()}\x1b[0m] [\x1b[1;33mWARN \x1b[0m] [\x1b[1m${this.namespace}\x1b[0m${marker!=""?"/"+marker:""}] \x1b[33m${message}\x1b[0m`)
+		console.log(`[\x1b[32m${getTimeString()}\x1b[0m] [\x1b[1;33mWRN \x1b[0m] [\x1b[1m${this.namespace}\x1b[0m${marker!=""?"/"+marker:""}] \x1b[33m${message}\x1b[0m`)
 	}
 	clear() {
 		this.loggerHistory.clear()

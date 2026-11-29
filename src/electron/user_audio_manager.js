@@ -1,7 +1,11 @@
 
 import loopback from "loopback-capture";
 import { execFile } from "node:child_process"
+import mic, { devices } from '@audio/mic'
+import { GibbLogger } from "./logger.js";
+import { processChunk } from "./audio_stream_processing.js";
 
+const LOGGER = new GibbLogger("UserAudioManager")
 
 export class UserAudioManager {
 }
@@ -61,4 +65,63 @@ export function getPIDInfo() {
 			} catch (err) {rej(err)}
 		})
 	})
+}
+
+export function listenToAudio(appId="") {
+
+}
+
+var read = null
+
+export async function listenToAudioInput(deviceId="") {
+	let selectedDevice=null
+	let devices = await getAudioInputInfo()
+	console.log(devices)
+	if (devices.length <= 0) {
+		LOGGER.error(`Could not start microphone audio capture: No devices found`,"listenToAudioInput")
+	}
+	if (deviceId=="") {
+		LOGGER.warn(`No input device id specified. Attempting default fallback...`,"listenToAudioInput")
+		for (let device of devices) {
+			if (device["default"] != undefined && device["id"] != undefined) {
+				if (device["default"] == true) {
+					deviceId = device["id"]
+					selectedDevice=device
+					break
+				}
+			}
+		}
+		if (deviceId == "") {
+			LOGGER.error("No default input device found. Did not start listening to input","listenToAudioInput")
+			return null
+		}
+	} else {
+		for (let device of devices) {
+			if (device["default"] != undefined && device["id"] != undefined) {
+				if (device["id"].includes(deviceId)) {
+					selectedDevice = device
+					break
+				}
+			}
+		}
+		if (selectedDevice == null) {
+			LOGGER.error(`Could not find device with id "${deviceId}" to start capture`,"listenToAudioInput")
+			return
+		}
+	}
+	LOGGER.log(`Selected device with id: ${selectedDevice.id}`,"listenToAudioInput")
+	read = mic({ device: selectedDevice.id })
+	enableStream()
+	
+	return selectedDevice
+}
+
+async function enableStream() {
+	for await (let chunk of read) {
+		processChunk(chunk)
+	}
+}
+
+export async function getAudioInputInfo() {
+	return await devices()
 }

@@ -1,3 +1,5 @@
+import {CQT} from "./cqt.js"
+
 
 // #region audio spectrum
 const MIN_BUF_SIZE = 512
