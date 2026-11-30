@@ -33,7 +33,7 @@ export function startWebSocketServer() {
 		host:"127.0.0.1",
 		port: 10302//settings get ws port
 	})
-	LOGGER.log(`Started WebSocket server at "127.0.0.1":${10302}`, "WebSocket")
+	LOGGER.log(`Started WebSocket server at "127.0.0.1":${10302}`, "startWebSocketServer")
 	wss.on("connection",(client)=>{
 		unconfirmedClients.push(client)
 		client.on("message", (data)=>{

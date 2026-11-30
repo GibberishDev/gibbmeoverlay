@@ -92,8 +92,8 @@ body {
 	font-size: 20px;
 	text-align: right;
 	font-weight: bold;
-	width: 262px;
 	transition-duration: var(--var-transition-duration);
+	padding-right: 4px;
 }
 .sidebar-element:hover .text-container {
 	background: linear-gradient(90deg,transparent, var(--var-color-theme-dark-bg-dark));
@@ -123,10 +123,11 @@ body {
 }
 #app-main-sidebar.state-expanded .sidebar-element:has(.app-icon-silhouette) .icon-container,
 .sidebar-element:has(.app-icon-silhouette):hover .icon-container {
-	margin-left: 4px;
+	margin-left: 2px;
 	margin-right: 0;
 	min-width: 44px;
 }
+
 #app-main-sidebar.state-expanded #sidebar-expand-marker,
 .sidebar-element:has(.app-icon-silhouette):hover #sidebar-expand-marker {
 	stroke: var(--var-color-theme-dark-text-accent);
