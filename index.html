@@ -6,6 +6,7 @@
 	
 	<link rel="stylesheet" href="assets/styles/variables.css">
 	<link rel="stylesheet" href="assets/styles/structure.css">
+	<link rel="stylesheet" href="assets/styles/sidebar.css">
 
 	<script src="./src/renderer/icon_element.js"></script>
 
@@ -17,14 +18,16 @@
 			<div class="sidebar-element app-sidebar-toggle">
 				<div class="icon-container">
 					<icon-element class="app-icon-silhouette" icon-id="icon.app.icon-silhouette"></icon-element>
-					<icon-element class="app-icon-color" icon-id="icon.app.icon-color"></icon-element>
-					<svg id="sidebar-expand-marker"><path style="fill: none; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;" d="M 4.21 8 L 12 15.97 L 4 23.96"></path></svg>
+					<svg id="sidebar-expand-marker">
+						<path id="sidebar-expand-marker-square"  style="fill: none; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;" d="M 8 24 L 8 8 L 12 8 L 12 24 L 8 24 Z"></path>
+						<path id="sidebar-expand-marker-arrow" style="fill: none; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round;" d="M 16 8 L 24 16 L 16 24 L 16 8 Z"></path>
+					</svg>
 				</div>
 				<div class="text-container">
 					GibbMeOverlay
 				</div>
 			</div>
-			<div class="sidebar-separrator"></div>
+			<div class="sidebar-separator"></div>
 			<div class="sidebar-element">
 				<div class="icon-container">
 					<icon-element icon-id="icon.service.twitch"></icon-element>
@@ -52,7 +55,8 @@
 			</div>
 		</div>
 		<div id="app-structure-content-wrapper">
-			
+			<div id="app-command-pallete"></div>
+			<div id="app-settings-wrapper"></div>
 		</div>
 	</div>
 	<div id="app-structure-statusbar">

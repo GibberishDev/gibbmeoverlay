@@ -1,0 +1,124 @@
+#service-icons { /* TODO: service icons should not be in sidebar in future*/
+	display: flex;
+	flex-direction: row;
+	align-items: end;
+	position: relative;
+	right: 0;
+	padding: 2px;
+	gap: 2px;
+}
+
+#app-main-sidebar {
+	border: 2px solid var(--var-color-theme-dark-bg-dark);
+	box-sizing: border-box;
+	transition-duration: calc(2 * var(--var-transition-duration));
+	display: flex;
+	flex-direction: column;
+	padding: 2px;
+	user-select: none;
+}
+#app-main-sidebar.state-expanded {
+	width: 320px;
+}
+#app-main-sidebar.state-collapsed {
+	width: 56px;
+}
+.icon {
+	transition-property: stroke, fill;
+	transition-duration: var(--var-transition-duration);
+}
+.sidebar-element {
+	height: 48px;
+	display: flex;
+	gap: 2px;
+	flex-direction: row;
+	overflow: hidden;
+	transition-duration: var(--var-transition-duration);
+	cursor: pointer;
+}
+.sidebar-element .icon-container {
+	transition-duration: var(--var-transition-duration);
+	margin: 8px;
+	margin-left: 8px;
+	margin-right: 8px;
+	min-width: 32px;
+	aspect-ratio: 1;
+	stroke: var(--var-color-theme-dark-text);
+}
+.sidebar-element icon-element {
+	fill: var(--var-color-theme-dark-text);
+	width: 32px;
+	aspect-ratio: 1;
+}
+.sidebar-element:hover icon-element {
+	fill: var(--var-color-theme-dark-text-accent);
+	stroke: var(--var-color-theme-dark-text-accent)
+}
+.sidebar-element .text-container {
+	flex-grow: 1;
+	line-height: 48px;
+	font-size: 20px;
+	text-align: right;
+	font-weight: bold;
+	transition-duration: var(--var-transition-duration);
+	padding-right: 4px;
+}
+.sidebar-element:hover .text-container {
+	background: linear-gradient(90deg, transparent, var(--var-color-theme-dark-bg-dark));
+}
+.sidebar-element:hover .text-container {
+	color: var(--var-color-theme-dark-text-accent);
+}
+
+/* #region sidebar toggle styling diff */
+.app-sidebar-toggle .icon-container {
+	display: flex;
+}
+.app-sidebar-toggle .app-icon-silhouette {
+	opacity: 1;
+	transition-duration: var(--var-transition-duration);
+}
+.app-sidebar-toggle:hover icon-element {
+	opacity: .25;
+}
+.app-sidebar-toggle:hover #sidebar-expand-marker {
+	opacity: 1;
+}
+#app-main-sidebar.state-collapsed #sidebar-expand-marker-arrow {
+	transform: translateX(-2px);
+}
+#app-main-sidebar.state-collapsed .app-sidebar-toggle:hover #sidebar-expand-marker-arrow {
+	transform: translateX(4px);
+}
+#app-main-sidebar.state-expanded #sidebar-expand-marker-arrow {
+	transform-origin: 16px;
+	scale: -1 1;
+	translate: 16px 0;
+}
+#app-main-sidebar.state-expanded .app-sidebar-toggle:hover #sidebar-expand-marker-arrow {
+	translate: 8px 0;
+}
+#sidebar-expand-marker-arrow {
+	transition-duration: var(--var-transition-duration)
+}
+#sidebar-expand-marker {
+	opacity: 0;
+	left: -32px;
+	min-width: 32px;
+	position: relative;
+	stroke: var(--var-color-theme-dark-text-accent);
+	transition-duration: var(--var-transition-duration);
+}
+/* #endregion */
+/* #region misc elements */
+.sidebar-spacer {
+	margin: 0;
+	flex-grow: 1;
+}
+.sidebar-separator {
+	height: 2px;
+	margin-top: 2px;
+	margin-bottom: 2px;
+	background: var(--var-color-theme-dark-bg-dark);
+}
+/* #endregion */
