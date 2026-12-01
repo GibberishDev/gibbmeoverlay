@@ -152,4 +152,7 @@ body {
 	flex-grow: 1;
 }
 
+.icon.missing-icon {
+	stroke: var(--var-color-theme-dark-text);
+}
 /* #endregion */
